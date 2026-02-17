@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>✨ Maharshi.writes — Cotton Candy Pop Portfolio</title>
+  <meta name="description" content="Interactive candy-pop portfolio for Maharshi — developer + B2B writer." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Nunito:wght@400;700;800;900&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --pink: #ff66c4;
+      --pink-pop: #ff149d;
+      --sky: #4de1ff;
+      --sky-deep: #0796c8;
+      --lime: #89ff2c;
+      --lemon: #ffd74f;
+      --violet: #8e44f4;
+      --ink: #2d0036;
+      --bg: #fff6fb;
+      --card: #ffffff;
+      --border: rgba(255, 20, 157, 0.25);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Nunito", sans-serif;
+      color: var(--ink);
+      cursor: none;
+      background: var(--bg);
+      background-image:
+        radial-gradient(rgba(255, 20, 157, .25) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,.72), rgba(255,255,255,.6));
+      background-size: 28px 28px, auto;
+      overflow-x: hidden;
+    }
+
+    #cursor {
+      position: fixed;
+      left: 0;
+      top: 0;
+      z-index: 99999;
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      font-size: 24px;
+      text-shadow: 0 0 10px rgba(255, 20, 157, .7);
+    }
+    .trail {
+      position: fixed;
+      pointer-events: none;
+      z-index: 99998;
+      font-size: 14px;
+      animation: trail-fade .9s ease-out forwards;
+    }
+    @keyframes trail-fade { to { transform: translateY(-42px) scale(.2); opacity: 0; } }
+
+    a, button, .sticker, .mascot-wrap { cursor: none; }
+
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 150;
+      background: rgba(255, 244, 252, .88);
+      backdrop-filter: blur(8px);
+      border-bottom: 2px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1420px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .logo {
+      font-family: "Fredoka", cursive;
+      color: var(--pink-pop);
+      font-size: 2rem;
+      letter-spacing: .2px;
+    }
+    .logo span { color: #4da7ff; }
+    .menu {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-weight: 800;
+    }
+    .menu a { text-decoration: none; color: var(--ink); }
+    .talk-btn {
+      background: linear-gradient(90deg, var(--pink) 0%, var(--pink-pop) 100%);
+      color: #fff !important;
+      border-radius: 999px;
+      padding: 10px 20px;
+      border: 2px solid rgba(0,0,0,.08);
+    }
+
+    .container { max-width: 1480px; margin: 0 auto; padding: 0 24px; }
+
+    .hero {
+      min-height: 88vh;
+      padding-top: 74px;
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 20px;
+      align-items: center;
+      position: relative;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      border: 2px solid var(--border);
+      border-radius: 999px;
+      padding: 8px 16px;
+      background: #fff;
+      margin-bottom: 18px;
+      font-weight: 800;
+      color: var(--pink-pop);
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: #b8e26f; }
+
+    h1 {
+      font-family: "Fredoka", cursive;
+      font-size: clamp(3.2rem, 9vw, 7.2rem);
+      line-height: .9;
+      letter-spacing: .5px;
+      margin-bottom: 18px;
+    }
+    .line-dark { color: var(--ink); }
+    .line-pink { color: #e88add; }
+    .line-blue { color: #53a2f6; }
+    .line-green { color: #5ebd5b; }
+
+    .hero-copy {
+      max-width: 650px;
+      font-size: 1.6rem;
+      font-weight: 700;
+      line-height: 1.45;
+      color: #5b3f75;
+      margin-bottom: 22px;
+    }
+    mark {
+      background: var(--lemon);
+      color: var(--ink);
+      border-radius: 8px;
+      padding: 2px 8px;
+      font-weight: 900;
+    }
+
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; }
+    .btn {
+      border: 3px solid var(--ink);
+      border-radius: 999px;
+      text-decoration: none;
+      font-family: "Fredoka", cursive;
+      font-size: 1.1rem;
+      padding: 14px 26px;
+      box-shadow: 6px 6px 0 var(--ink);
+      transition: .18s;
+    }
+    .btn:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 var(--ink); }
+    .btn-main { background: var(--pink-pop); color: #fff; }
+    .btn-soft { background: #fff; color: var(--pink-pop); }
+
+    .dopamine-card {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      background: #fff;
+      border: 3px solid var(--ink);
+      box-shadow: 6px 6px 0 var(--violet);
+      border-radius: 14px;
+      padding: 10px 14px;
+      font-weight: 800;
+      max-width: 520px;
+    }
+    .dopamine-card button {
+      border: 2px solid var(--ink);
+      background: var(--lime);
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-weight: 900;
+      font-family: inherit;
+    }
+
+    .right-stack {
+      justify-self: end;
+      width: min(410px, 100%);
+      display: grid;
+      gap: 12px;
+    }
+    .skill-pill {
+      background: rgba(255,255,255,.85);
+      border: 2px solid;
+      border-radius: 16px;
+      padding: 14px 18px;
+      font-weight: 900;
+      font-size: 1.45rem;
+      transition: .2s;
+    }
+    .skill-pill:hover { transform: translateX(-6px) scale(1.02); }
+
+    .sticker {
+      position: absolute;
+      font-size: clamp(2rem, 3.8vw, 3rem);
+      user-select: none;
+      z-index: 8;
+      filter: drop-shadow(0 10px 16px rgba(0,0,0,.15));
+    }
+    .sticker:active { transform: scale(1.1); }
+
+    .marquee {
+      margin-top: 0;
+      background: linear-gradient(90deg, var(--pink), var(--pink-pop));
+      color: #fff;
+      border-top: 2px solid var(--border);
+      border-bottom: 2px solid var(--border);
+      overflow: hidden;
+      font-family: "Space Mono", monospace;
+      font-weight: 700;
+      font-size: 1.15rem;
+      white-space: nowrap;
+    }
+    .marquee-track {
+      width: max-content;
+      display: inline-flex;
+      animation: scroll 16s linear infinite;
+    }
+    .marquee-track span { padding: 14px 22px; }
+    @keyframes scroll { to { transform: translateX(-50%); } }
+
+    section { padding: 64px 0; }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px) scale(.98);
+      transition: opacity .55s ease, transform .55s ease;
+    }
+    .reveal.show {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .scroll-meter {
+      position: fixed;
+      left: 0;
+      top: 0;
+      height: 4px;
+      width: 0;
+      z-index: 300;
+      background: linear-gradient(90deg, var(--pink-pop), var(--sky), var(--lime));
+      box-shadow: 0 0 16px rgba(255, 20, 157, .4);
+      transition: width .08s linear;
+    }
+    .section-title {
+      font-family: "Fredoka", cursive;
+      font-size: clamp(2rem, 5vw, 3rem);
+      margin-bottom: 22px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .stat {
+      background: #fff;
+      border: 2px solid var(--border);
+      border-radius: 24px;
+      text-align: center;
+      padding: 24px 12px;
+      font-weight: 900;
+      transition: transform .2s ease;
+    }
+    .stat:hover { transform: translateY(-5px) rotate(-.5deg); }
+    .stat strong {
+      display: block;
+      font-size: 3rem;
+      line-height: .9;
+      margin-top: 8px;
+    }
+
+    .about-panel {
+      background: #fff;
+      border: 2px solid var(--border);
+      border-radius: 32px;
+      padding: 36px;
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 20px;
+      transition: transform .25s ease;
+    }
+    .about-panel p {
+      font-size: 1.3rem;
+      font-weight: 700;
+      line-height: 1.55;
+      margin-top: 14px;
+      color: #5b3f75;
+    }
+    .chip-wrap { display: flex; flex-wrap: wrap; gap: 10px; align-content: flex-start; }
+    .chip {
+      border: 2px solid;
+      border-radius: 999px;
+      padding: 10px 16px;
+      font-weight: 800;
+      background: #fff;
+    }
+
+    .timeline {
+      margin-top: 14px;
+      display: grid;
+      gap: 16px;
+      position: relative;
+    }
+    .timeline:before {
+      content: "";
+      position: absolute;
+      left: 10px;
+      top: 6px;
+      bottom: 6px;
+      width: 4px;
+      background: linear-gradient(var(--pink-pop), var(--sky), var(--lime));
+      border-radius: 999px;
+    }
+    .job {
+      margin-left: 36px;
+      background: #fff;
+      border: 2px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      position: relative;
+      transition: transform .2s ease;
+    }
+    .job:hover { transform: translateX(6px); }
+    .job:before {
+      content: "";
+      position: absolute;
+      left: -33px;
+      top: 24px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 3px solid #fff;
+      background: var(--pink-pop);
+      box-shadow: 0 0 0 2px var(--pink-pop);
+    }
+    .job h3 { font-size: 2rem; font-family: "Fredoka", cursive; }
+    .job p { margin-top: 8px; font-size: 1.18rem; font-weight: 700; color: #5b3f75; }
+
+    .contact {
+      text-align: center;
+      padding-bottom: 120px;
+    }
+    .contact-box {
+      max-width: 860px;
+      margin: 0 auto;
+      background: #fff;
+      border: 3px solid var(--ink);
+      border-radius: 30px;
+      box-shadow: 12px 12px 0 var(--pink-pop);
+      padding: 32px 20px;
+    }
+
+    .mascot-wrap {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      width: 130px;
+      height: 130px;
+      z-index: 222;
+      transition: .22s;
+    }
+    .mascot-wrap:hover { transform: scale(1.08) rotate(-2deg); }
+    .bubble {
+      position: absolute;
+      bottom: 114px;
+      left: 50%;
+      transform: translateX(-50%);
+      white-space: nowrap;
+      background: #fff;
+      border: 2px solid var(--ink);
+      border-radius: 12px;
+      padding: 8px 10px;
+      font-weight: 900;
+      font-size: 12px;
+      opacity: 0;
+      transition: opacity .2s;
+      pointer-events: none;
+    }
+    .mascot-body { fill: var(--pink); stroke: var(--ink); stroke-width: 3px; }
+    .eye-bg { fill: #fff; stroke: var(--ink); stroke-width: 2px; }
+    .pupil { fill: var(--ink); }
+    .mouth { fill: none; stroke: var(--ink); stroke-width: 3px; stroke-linecap: round; }
+
+    @media (max-width: 1080px) {
+      .hero { grid-template-columns: 1fr; }
+      .right-stack { justify-self: start; width: 100%; grid-template-columns: 1fr 1fr; }
+      .about-panel { grid-template-columns: 1fr; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 760px) {
+      body { cursor: auto; }
+      #cursor { display: none; }
+      .menu a:not(.talk-btn) { display: none; }
+      .logo { font-size: 1.5rem; }
+      h1 { font-size: 3.2rem; }
+      .hero-copy { font-size: 1.12rem; }
+      .right-stack { grid-template-columns: 1fr; }
+      .stats { grid-template-columns: 1fr; }
+      .about-panel p, .job p { font-size: 1rem; }
+      .job h3 { font-size: 1.4rem; }
+      .skill-pill { font-size: 1.1rem; }
+      .scroll-meter { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="scroll-meter" id="scrollMeter"></div>
+  <div id="cursor">⭐</div>
+
+  <nav>
+    <div class="nav-inner">
+      <div class="logo">maharshi<span>.writes</span> ✨</div>
+      <div class="menu">
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#work">Work</a>
+        <a href="#contact" class="talk-btn">Let's Talk ↗</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container">
+    <section class="hero reveal" id="about">
+      <div class="sticker" style="left:2%; top:160px;">🍭</div>
+      <div class="sticker" style="left:42%; top:210px;">🌟</div>
+      <div class="sticker" style="right:9%; top:170px;">🫧</div>
+      <div class="sticker" style="right:4%; bottom:150px;">💖</div>
+
+      <div>
+        <div class="status-pill"><span class="dot"></span> Open to opportunities</div>
+        <h1>
+          <span class="line-dark">Hi, I'm</span><br>
+          <span class="line-pink">Maharshi</span><br>
+          <span class="line-blue">Content</span><br>
+          <span class="line-green">Writer</span>
+        </h1>
+        <p class="hero-copy">
+          <mark>2+ years</mark> crafting B2B blogs, SEO content, and LinkedIn pieces that actually get read.
+          Also a <mark>CSE student</mark> who can talk code and conversion in the same sentence.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-main" id="workBtn" href="#work">✨ See My Work</a>
+          <a class="btn btn-soft" href="#contact">Say Hi 👋</a>
+        </div>
+        <div class="dopamine-card" id="dopamineCard">
+          hehe caught you scrolling 👀
+          <button id="dopamineBtn" type="button">+100 dopamine</button>
+        </div>
+      </div>
+
+      <div class="right-stack">
+        <div class="skill-pill" style="border-color:#ff8ccc">✍️ SEO Writing</div>
+        <div class="skill-pill" style="border-color:#8cc8ff">📊 B2B Content</div>
+        <div class="skill-pill" style="border-color:#b0e56d">💼 LinkedIn Articles</div>
+        <div class="skill-pill" style="border-color:#f8c95f">📰 Newsletters</div>
+        <div class="skill-pill" style="border-color:#b59af6">🧠 Longform Blogs</div>
+      </div>
+    </section>
+  </div>
+
+  <div class="marquee">
+    <div class="marquee-track">
+      <span>SEO WRITING ✦</span><span>B2B CONTENT ✦</span><span>LINKEDIN ARTICLES ✦</span><span>NEWSLETTERS ✦</span><span>COMPARISON PAGES ✦</span><span>CONTENT STRATEGY ✦</span>
+      <span>SEO WRITING ✦</span><span>B2B CONTENT ✦</span><span>LINKEDIN ARTICLES ✦</span><span>NEWSLETTERS ✦</span><span>COMPARISON PAGES ✦</span><span>CONTENT STRATEGY ✦</span>
+    </div>
+  </div>
+
+  <div class="container">
+    <section id="work" class="reveal">
+      <div class="stats">
+        <div class="stat"><div>✍️ YEARS WRITING</div><strong style="color:var(--pink)">2+</strong></div>
+        <div class="stat"><div>📄 PIECES PUBLISHED</div><strong style="color:#53a2f6">100+</strong></div>
+        <div class="stat"><div>🎨 CONTENT FORMATS</div><strong style="color:#5ebd5b">6+</strong></div>
+        <div class="stat"><div>🏢 COMPANIES SERVED</div><strong style="color:#a780ff">3+</strong></div>
+      </div>
+
+      <div class="about-panel">
+        <div>
+          <h2 class="section-title">Not just a writer. A strategist. 💡</h2>
+          <p>I started freelancing before most people figured out what SEO means. Since then, I’ve written everything from quick-hit LinkedIn posts to deep-dive comparison pages for B2B SaaS teams.</p>
+          <p>Currently at <strong>B2B Rocket</strong> as SEO Writing Executive — promoted from intern to full-time in under 3 months. I move fast, learn fast, and deliver consistently.</p>
+        </div>
+        <div class="chip-wrap">
+          <span class="chip" style="border-color:#ff8ccc;color:#ff4cac">SEO Writing</span>
+          <span class="chip" style="border-color:#8cc8ff;color:#388be8">B2B Content</span>
+          <span class="chip" style="border-color:#9fdd60;color:#4f9900">LinkedIn Content</span>
+          <span class="chip" style="border-color:#f8c95f;color:#d28b00">Newsletters</span>
+          <span class="chip" style="border-color:#b59af6;color:#7a57db">Keyword Research</span>
+          <span class="chip" style="border-color:#b59af6;color:#7a57db">Comparison Pages</span>
+          <span class="chip" style="border-color:#ff8ccc;color:#ff4cac">Content Strategy</span>
+          <span class="chip" style="border-color:#8cc8ff;color:#388be8">Surfer SEO</span>
+          <span class="chip" style="border-color:#9fdd60;color:#4f9900">WordPress / CMS</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience" class="reveal">
+      <h2 class="section-title">Where I’ve shown up. 💼</h2>
+      <div class="timeline">
+        <article class="job">
+          <div style="font-weight:900;color:var(--pink-pop);">Feb 2024 → Present</div>
+          <h3>SEO Writing Executive — B2B Rocket 🚀</h3>
+          <p>Producing high-volume SEO blogs, newsletters, comparison pages, and special content campaigns. Promoted from intern to full-time in under 3 months.</p>
+        </article>
+
+        <article class="job" style="border-color:#8cc8ff;">
+          <div style="font-weight:900;color:#4da7ff;">Dec 2023 → Feb 2024</div>
+          <h3>SEO Writing Intern — B2B Rocket</h3>
+          <p>Started as an intern and quickly proved value through consistency and adaptability, leading to a fast full-time conversion.</p>
+        </article>
+
+        <article class="job" style="border-color:#9fdd60;">
+          <div style="font-weight:900;color:#69ad1e;">Before Dec 2023</div>
+          <h3>Freelance Content Writer — Compupandit + MogheruMehona</h3>
+          <p>Built strong writing foundations by handling independent deliverables, managing briefs, and developing SEO-first execution habits.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="contact reveal" id="contact">
+      <div class="contact-box">
+        <h2 class="section-title" style="margin-bottom:10px;">Let’s make money. 💸</h2>
+        <p style="font-size:1.2rem;font-weight:800;margin-bottom:20px;color:#5b3f75;">Need a writer who understands product, code, and conversion psychology?</p>
+        <a class="btn btn-main" href="mailto:maharshi@email.com" style="background:var(--sky-deep)">maharshi@email.com</a>
+      </div>
+    </section>
+  </div>
+
+  <div class="mascot-wrap" id="mascot" role="button" tabindex="0" aria-label="Interactive mascot">
+    <div class="bubble" id="bubble">hi bestie ✨</div>
+    <svg viewBox="0 0 100 100">
+      <path class="mascot-body" d="M20,50 Q20,20 50,20 Q80,20 80,50 Q80,80 50,80 Q20,80 20,50 Z" />
+      <g id="eyes-open">
+        <circle class="eye-bg" cx="35" cy="45" r="8" />
+        <circle class="eye-bg" cx="65" cy="45" r="8" />
+        <circle class="pupil" cx="35" cy="45" r="3" />
+        <circle class="pupil" cx="65" cy="45" r="3" />
+      </g>
+      <g id="eyes-sleep" style="display:none">
+        <path class="mouth" d="M28,45 Q35,50 42,45" />
+        <path class="mouth" d="M58,45 Q65,50 72,45" />
+      </g>
+      <path class="mouth" d="M40,65 Q50,75 60,65" />
+    </svg>
+  </div>
+
+  <script>
+    const scrollMeter = document.getElementById('scrollMeter');
+    const cursor = document.getElementById('cursor');
+    const sparkle = ['✨','💖','⭐','🫧'];
+    document.addEventListener('mousemove', (e) => {
+      if (window.innerWidth < 760) return;
+      cursor.style.left = `${e.clientX}px`;
+      cursor.style.top = `${e.clientY}px`;
+      if (Math.random() < 0.12) {
+        const t = document.createElement('div');
+        t.className = 'trail';
+        t.textContent = sparkle[Math.floor(Math.random() * sparkle.length)];
+        t.style.left = `${e.clientX}px`;
+        t.style.top = `${e.clientY}px`;
+        document.body.appendChild(t);
+        setTimeout(() => t.remove(), 900);
+      }
+    });
+
+    document.querySelectorAll('.sticker').forEach((el) => {
+      let dragging = false;
+      let ox = 0, oy = 0;
+      el.addEventListener('mousedown', (e) => {
+        dragging = true;
+        ox = e.offsetX;
+        oy = e.offsetY;
+      });
+      window.addEventListener('mouseup', () => dragging = false);
+      window.addEventListener('mousemove', (e) => {
+        if (!dragging) return;
+        el.style.left = `${e.clientX - ox}px`;
+        el.style.top = `${e.clientY - oy}px`;
+      });
+    });
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) entry.target.classList.add('show');
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+
+    const aboutPanel = document.querySelector('.about-panel');
+    aboutPanel.addEventListener('mousemove', (e) => {
+      const box = aboutPanel.getBoundingClientRect();
+      const x = (e.clientX - box.left) / box.width - 0.5;
+      const y = (e.clientY - box.top) / box.height - 0.5;
+      aboutPanel.style.transform = `rotateX(${(-y * 3).toFixed(2)}deg) rotateY(${(x * 3).toFixed(2)}deg)`;
+    });
+    aboutPanel.addEventListener('mouseleave', () => {
+      aboutPanel.style.transform = 'rotateX(0deg) rotateY(0deg)';
+    });
+
+    let lastScrollPop = 0;
+    function scrollSparkle() {
+      const now = Date.now();
+      if (now - lastScrollPop < 380) return;
+      lastScrollPop = now;
+      const em = document.createElement('div');
+      em.className = 'trail';
+      em.textContent = sparkle[Math.floor(Math.random() * sparkle.length)];
+      em.style.left = `${8 + Math.random() * (window.innerWidth - 16)}px`;
+      em.style.top = `${100 + Math.random() * (window.innerHeight - 140)}px`;
+      em.style.fontSize = `${16 + Math.random() * 8}px`;
+      document.body.appendChild(em);
+      setTimeout(() => em.remove(), 900);
+    }
+
+    function confetti(x, y) {
+      const colors = ['#ff149d', '#53a2f6', '#89ff2c', '#ffd74f', '#8e44f4'];
+      for (let i = 0; i < 40; i++) {
+        const p = document.createElement('div');
+        p.style.position = 'fixed';
+        p.style.left = `${x}px`;
+        p.style.top = `${y}px`;
+        p.style.width = '9px';
+        p.style.height = '9px';
+        p.style.borderRadius = '50%';
+        p.style.pointerEvents = 'none';
+        p.style.zIndex = '9999';
+        p.style.background = colors[Math.floor(Math.random() * colors.length)];
+        document.body.appendChild(p);
+
+        const a = Math.random() * Math.PI * 2;
+        let dx = Math.cos(a) * (3 + Math.random() * 8);
+        let dy = Math.sin(a) * (3 + Math.random() * 8);
+        let ticks = 0;
+        const timer = setInterval(() => {
+          p.style.left = `${parseFloat(p.style.left) + dx}px`;
+          p.style.top = `${parseFloat(p.style.top) + dy}px`;
+          dy += 0.4;
+          ticks++;
+          if (ticks > 44) {
+            clearInterval(timer);
+            p.remove();
+          }
+        }, 16);
+      }
+    }
+
+    const workBtn = document.getElementById('workBtn');
+    workBtn.addEventListener('click', (e) => confetti(e.clientX || innerWidth / 2, e.clientY || innerHeight / 2));
+
+    window.addEventListener('scroll', () => {
+      const h = document.documentElement;
+      const max = h.scrollHeight - h.clientHeight;
+      const progress = max > 0 ? (h.scrollTop / max) * 100 : 0;
+      scrollMeter.style.width = `${progress}%`;
+      scrollSparkle();
+    }, { passive: true });
+
+    const dopamineCard = document.getElementById('dopamineCard');
+    const dopamineBtn = document.getElementById('dopamineBtn');
+    let score = 0;
+    dopamineBtn.addEventListener('click', () => {
+      score += 100;
+      dopamineCard.firstChild.textContent = `dopamine unlocked: ${score} ⚡ `;
+      confetti(innerWidth * .5, innerHeight * .42);
+      speak('attention span = hired 🔥');
+    });
+
+    const mascot = document.getElementById('mascot');
+    const bubble = document.getElementById('bubble');
+    const openEyes = document.getElementById('eyes-open');
+    const sleepEyes = document.getElementById('eyes-sleep');
+    const pupils = document.querySelectorAll('.pupil');
+    let idle;
+
+    function speak(text, hold = 1200) {
+      bubble.textContent = text;
+      bubble.style.opacity = 1;
+      setTimeout(() => bubble.style.opacity = 0, hold);
+    }
+
+    document.addEventListener('mousemove', (e) => {
+      clearTimeout(idle);
+      openEyes.style.display = 'block';
+      sleepEyes.style.display = 'none';
+
+      const rect = mascot.getBoundingClientRect();
+      const nx = (e.clientX - rect.left) / rect.width;
+      const ny = (e.clientY - rect.top) / rect.height;
+      pupils[0].setAttribute('cx', String(31 + nx * 8));
+      pupils[0].setAttribute('cy', String(41 + ny * 8));
+      pupils[1].setAttribute('cx', String(61 + nx * 8));
+      pupils[1].setAttribute('cy', String(41 + ny * 8));
+
+      idle = setTimeout(() => {
+        openEyes.style.display = 'none';
+        sleepEyes.style.display = 'block';
+        bubble.textContent = 'Zzz... 😴';
+        bubble.style.opacity = 1;
+      }, 2600);
+    });
+
+    function mascotJump() {
+      mascot.style.transform = 'scale(1.14) translateY(-12px)';
+      speak('Hire me maybe? 🚀');
+      setTimeout(() => mascot.style.transform = 'scale(1)', 340);
+    }
+    mascot.addEventListener('click', mascotJump);
+    mascot.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') mascotJump();
+    });
+
+    const mascotVoice = [
+      'scroll karte raho 😎',
+      'cute + clean + conversion ✨',
+      'portfolio but make it fun 💅',
+      'hire button miss mat karna 👀'
+    ];
+    setInterval(() => {
+      if (document.visibilityState !== 'visible') return;
+      if (Math.random() < 0.4) {
+        speak(mascotVoice[Math.floor(Math.random() * mascotVoice.length)], 1000);
+      }
+    }, 6000);
+  </script>
+</body>
+</html>
