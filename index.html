@@ -101,8 +101,8 @@
     .container { max-width: 1480px; margin: 0 auto; padding: 0 24px; }
 
     .hero {
-      min-height: 100vh;
-      padding-top: 112px;
+      min-height: 88vh;
+      padding-top: 74px;
       display: grid;
       grid-template-columns: 1.1fr .9fr;
       gap: 20px;
@@ -216,7 +216,7 @@
     .sticker:active { transform: scale(1.1); }
 
     .marquee {
-      margin-top: 6px;
+      margin-top: 0;
       background: linear-gradient(90deg, var(--pink), var(--pink-pop));
       color: #fff;
       border-top: 2px solid var(--border);
@@ -236,6 +236,28 @@
     @keyframes scroll { to { transform: translateX(-50%); } }
 
     section { padding: 64px 0; }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px) scale(.98);
+      transition: opacity .55s ease, transform .55s ease;
+    }
+    .reveal.show {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .scroll-meter {
+      position: fixed;
+      left: 0;
+      top: 0;
+      height: 4px;
+      width: 0;
+      z-index: 300;
+      background: linear-gradient(90deg, var(--pink-pop), var(--sky), var(--lime));
+      box-shadow: 0 0 16px rgba(255, 20, 157, .4);
+      transition: width .08s linear;
+    }
     .section-title {
       font-family: "Fredoka", cursive;
       font-size: clamp(2rem, 5vw, 3rem);
@@ -255,7 +277,9 @@
       text-align: center;
       padding: 24px 12px;
       font-weight: 900;
+      transition: transform .2s ease;
     }
+    .stat:hover { transform: translateY(-5px) rotate(-.5deg); }
     .stat strong {
       display: block;
       font-size: 3rem;
@@ -271,6 +295,7 @@
       display: grid;
       grid-template-columns: 1.1fr .9fr;
       gap: 20px;
+      transition: transform .25s ease;
     }
     .about-panel p {
       font-size: 1.3rem;
@@ -311,7 +336,9 @@
       border-radius: 20px;
       padding: 20px;
       position: relative;
+      transition: transform .2s ease;
     }
+    .job:hover { transform: translateX(6px); }
     .job:before {
       content: "";
       position: absolute;
@@ -390,10 +417,12 @@
       .about-panel p, .job p { font-size: 1rem; }
       .job h3 { font-size: 1.4rem; }
       .skill-pill { font-size: 1.1rem; }
+      .scroll-meter { display: none; }
     }
   </style>
 </head>
 <body>
+  <div class="scroll-meter" id="scrollMeter"></div>
   <div id="cursor">⭐</div>
 
   <nav>
@@ -409,7 +438,7 @@
   </nav>
 
   <div class="container">
-    <section class="hero" id="about">
+    <section class="hero reveal" id="about">
       <div class="sticker" style="left:2%; top:160px;">🍭</div>
       <div class="sticker" style="left:42%; top:210px;">🌟</div>
       <div class="sticker" style="right:9%; top:170px;">🫧</div>
@@ -455,7 +484,7 @@
   </div>
 
   <div class="container">
-    <section id="work">
+    <section id="work" class="reveal">
       <div class="stats">
         <div class="stat"><div>✍️ YEARS WRITING</div><strong style="color:var(--pink)">2+</strong></div>
         <div class="stat"><div>📄 PIECES PUBLISHED</div><strong style="color:#53a2f6">100+</strong></div>
@@ -483,7 +512,7 @@
       </div>
     </section>
 
-    <section id="experience">
+    <section id="experience" class="reveal">
       <h2 class="section-title">Where I’ve shown up. 💼</h2>
       <div class="timeline">
         <article class="job">
@@ -506,7 +535,7 @@
       </div>
     </section>
 
-    <section class="contact" id="contact">
+    <section class="contact reveal" id="contact">
       <div class="contact-box">
         <h2 class="section-title" style="margin-bottom:10px;">Let’s make money. 💸</h2>
         <p style="font-size:1.2rem;font-weight:800;margin-bottom:20px;color:#5b3f75;">Need a writer who understands product, code, and conversion psychology?</p>
@@ -534,6 +563,7 @@
   </div>
 
   <script>
+    const scrollMeter = document.getElementById('scrollMeter');
     const cursor = document.getElementById('cursor');
     const sparkle = ['✨','💖','⭐','🫧'];
     document.addEventListener('mousemove', (e) => {
@@ -566,6 +596,39 @@
         el.style.top = `${e.clientY - oy}px`;
       });
     });
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) entry.target.classList.add('show');
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+
+    const aboutPanel = document.querySelector('.about-panel');
+    aboutPanel.addEventListener('mousemove', (e) => {
+      const box = aboutPanel.getBoundingClientRect();
+      const x = (e.clientX - box.left) / box.width - 0.5;
+      const y = (e.clientY - box.top) / box.height - 0.5;
+      aboutPanel.style.transform = `rotateX(${(-y * 3).toFixed(2)}deg) rotateY(${(x * 3).toFixed(2)}deg)`;
+    });
+    aboutPanel.addEventListener('mouseleave', () => {
+      aboutPanel.style.transform = 'rotateX(0deg) rotateY(0deg)';
+    });
+
+    let lastScrollPop = 0;
+    function scrollSparkle() {
+      const now = Date.now();
+      if (now - lastScrollPop < 380) return;
+      lastScrollPop = now;
+      const em = document.createElement('div');
+      em.className = 'trail';
+      em.textContent = sparkle[Math.floor(Math.random() * sparkle.length)];
+      em.style.left = `${8 + Math.random() * (window.innerWidth - 16)}px`;
+      em.style.top = `${100 + Math.random() * (window.innerHeight - 140)}px`;
+      em.style.fontSize = `${16 + Math.random() * 8}px`;
+      document.body.appendChild(em);
+      setTimeout(() => em.remove(), 900);
+    }
 
     function confetti(x, y) {
       const colors = ['#ff149d', '#53a2f6', '#89ff2c', '#ffd74f', '#8e44f4'];
@@ -601,6 +664,14 @@
 
     const workBtn = document.getElementById('workBtn');
     workBtn.addEventListener('click', (e) => confetti(e.clientX || innerWidth / 2, e.clientY || innerHeight / 2));
+
+    window.addEventListener('scroll', () => {
+      const h = document.documentElement;
+      const max = h.scrollHeight - h.clientHeight;
+      const progress = max > 0 ? (h.scrollTop / max) * 100 : 0;
+      scrollMeter.style.width = `${progress}%`;
+      scrollSparkle();
+    }, { passive: true });
 
     const dopamineCard = document.getElementById('dopamineCard');
     const dopamineBtn = document.getElementById('dopamineBtn');
@@ -655,6 +726,19 @@
     mascot.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' || e.key === ' ') mascotJump();
     });
+
+    const mascotVoice = [
+      'scroll karte raho 😎',
+      'cute + clean + conversion ✨',
+      'portfolio but make it fun 💅',
+      'hire button miss mat karna 👀'
+    ];
+    setInterval(() => {
+      if (document.visibilityState !== 'visible') return;
+      if (Math.random() < 0.4) {
+        speak(mascotVoice[Math.floor(Math.random() * mascotVoice.length)], 1000);
+      }
+    }, 6000);
   </script>
 </body>
 </html>
